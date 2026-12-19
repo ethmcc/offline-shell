@@ -1,0 +1,79 @@
+{
+  "node": "v26.0.0",
+  "options": "4 MeCard assets; immediate activation; Workbox 7.3.0, Vite PWA 0.21.2, Vite 6.1.0; separate runtime included; gzip 9, Brotli 11 per file",
+  "dependencies": {
+    "offlineShellBuild": {
+      "direct": 3,
+      "transitive": 3
+    },
+    "comparisonTools": {
+      "direct": 4,
+      "transitive": 380
+    }
+  },
+  "rows": [
+    {
+      "name": "4 shared assets",
+      "variant": "original",
+      "raw": 28829,
+      "gzip": 11007,
+      "brotli": 9449
+    },
+    {
+      "name": "Offline Shell worker",
+      "variant": "readable",
+      "raw": 3739,
+      "gzip": 1511,
+      "brotli": 1291
+    },
+    {
+      "name": "Offline Shell worker",
+      "variant": "minified",
+      "raw": 2785,
+      "gzip": 1318,
+      "brotli": 1138
+    },
+    {
+      "name": "Optional client module",
+      "variant": "readable ESM",
+      "raw": 3637,
+      "gzip": 1158,
+      "brotli": 995
+    },
+    {
+      "name": "Optional client module",
+      "variant": "minified ESM",
+      "raw": 1965,
+      "gzip": 887,
+      "brotli": 742
+    },
+    {
+      "name": "Workbox",
+      "variant": "development",
+      "raw": 338306,
+      "gzip": 74204,
+      "brotli": 62931
+    },
+    {
+      "name": "Vite PWA",
+      "variant": "development",
+      "raw": 132259,
+      "gzip": 29593,
+      "brotli": 24624
+    },
+    {
+      "name": "Workbox",
+      "variant": "production",
+      "raw": 156023,
+      "gzip": 40046,
+      "brotli": 34370
+    },
+    {
+      "name": "Vite PWA",
+      "variant": "production",
+      "raw": 16088,
+      "gzip": 5867,
+      "brotli": 5223
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "offline-shell-bench-tools",
+  "private": true,
+  "dependencies": {
+    "vite": "6.1.0",
+    "vite-plugin-pwa": "0.21.2",
+    "workbox-build": "7.3.0",
+    "terser": "5.51.4"
+  }
+}

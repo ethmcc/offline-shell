@@ -1,0 +1,16 @@
+{
+  "name": "offline-shell-workspace",
+  "private": true,
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "dev": "pnpm --dir examples/mecard dev",
+    "dev:host": "pnpm --dir examples/mecard dev:host",
+    "build": "pnpm --dir examples/mecard build",
+    "test": "pnpm test:mecard && pnpm --filter offline-shell test",
+    "test:mecard": "pnpm --dir examples/mecard test",
+    "test:distribution": "node scripts/test-distribution.mjs",
+    "pack:offline-shell": "npm pack ./packages/offline-shell",
+    "publish:offline-shell": "npm publish ./packages/offline-shell --access public --tag alpha",
+    "promote:offline-shell": "npm --prefix packages/offline-shell run promote:latest"
+  }
+}

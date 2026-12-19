@@ -1,0 +1,17 @@
+{
+  "name": "@offline-shell/mecard",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:host": "vite --host",
+    "build": "pnpm --filter offline-shell build && node build.mjs",
+    "test": "pnpm run build && node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "offline-shell": "workspace:*",
+    "vite": "^8.4.2",
+    "playwright": "1.58.2"
+  }
+}

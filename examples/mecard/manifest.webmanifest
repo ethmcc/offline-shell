@@ -1,0 +1,8 @@
+{
+  "name": "MeCard",
+  "short_name": "MeCard",
+  "display": "standalone",
+  "scope": "./",
+  "background_color": "#f3f4f6",
+  "theme_color": "#f3f4f6"
+}
