@@ -44,11 +44,11 @@ Publish assets before the worker, or switch the entire deployment atomically. Ke
 
 ## Worker size benchmark
 
-In the recorded MeCard run, the readable Offline Shell worker was **96.2% smaller with gzip and 96.2% smaller with Brotli** than Workbox 7.3.0 production. Compared with Vite PWA production, including its Workbox runtime, Offline Shell was **74.2% smaller with gzip and 75.3% smaller with Brotli**. Offline Shell ships its readable worker as generated. The minified row shows the effect of an extra Terser pass.
+We benchmarked all three tools on MeCard, a business card PWA, using the same four site assets and immediate activation. The table counts only generated worker artifacts in bytes, including runtimes and any source maps. It excludes the site assets.
 
-Tested with a business card PWA using the same site assets and immediate activation across all three configurations. The table shows worker artifacts in bytes and excludes site assets. Gzip level 9 and Brotli quality 11 were applied to each file individually before summing.
+Offline Shell ships its readable worker as generated. In this run, it was **96.2% smaller** than the Workbox 7.3.0 production output with either gzip or Brotli. Compared with the Vite PWA production output, it was **74.2% smaller with gzip and 75.3% smaller with Brotli**. The minified row shows the effect of an extra Terser pass.
 
-Percentages show each output’s size relative to Workbox production, set to 100% for each compression format. They use `output / Workbox production × 100`.
+We compressed each file individually with gzip level 9 and Brotli quality 11, then summed the sizes for each format. The percentage columns use Workbox production as the 100% baseline.
 
 | Tool and output | Raw | Gzip | Gzip % of Workbox production | Brotli | Brotli % of Workbox production |
 | --- | ---: | ---: | ---: | ---: | ---: |
