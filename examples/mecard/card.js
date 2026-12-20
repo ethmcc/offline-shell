@@ -63,20 +63,14 @@ try {
   const scale = 12;
   canvas.width = canvas.height = (size + 8) * scale;
   const ctx = canvas.getContext('2d');
-  const toggle = canvas.parentElement;
-  function drawCode(tinted) {
-    toggle.setAttribute('aria-pressed', String(tinted));
-    ctx.fillStyle = tinted ? '#eaf2ff' : '#fff';
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = tinted ? '#142d50' : '#000';
-    for (let y = 0; y < size; y++) {
-      for (let x = 0; x < size; x++) {
-        if (qr.isDark(y, x)) ctx.fillRect((x + 4) * scale, (y + 4) * scale, scale, scale);
-      }
+  ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#000';
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      if (qr.isDark(y, x)) ctx.fillRect((x + 4) * scale, (y + 4) * scale, scale, scale);
     }
   }
-  drawCode(false);
-  toggle.addEventListener('click', () => drawCode(toggle.getAttribute('aria-pressed') !== 'true'));
 } catch {
   canvas.closest('figure').textContent = 'Unable to encode contact details.';
 }

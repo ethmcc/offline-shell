@@ -61,7 +61,7 @@ By default, the generator recursively selects regular files in the output direct
 If selected, `index.html` is the default navigation shell. The worker can serve it for navigation to the scope root or its own URL. Query strings prevent that navigation alias from matching unless you enable `--ignore-search`. Other paths do not automatically fall back to the shell.
 
 ```sh
-npx offline-shell build --dir dist --shell index.html --ignore-search
+npx offline-shell build --dir dist --ignore-search
 npx offline-shell build --dir dist --no-navigation
 ```
 
@@ -79,14 +79,17 @@ import { generateWorker } from 'offline-shell';
 const result = await generateWorker({
   directory: 'dist',
   files: ['index.html', 'assets/site.css'],
-  navigation: { shell: 'index.html', ignoreSearch: true },
-  activation: 'waiting',
+  navigation: { ignoreSearch: true },
 });
 
 console.log(result);
 ```
 
-`files` contains raw paths relative to `directory`, including literal spaces or percent signs. Omit it to discover files automatically. Set `navigation: false` to disable aliases. The result contains `workerPath`, `version`, `fileCount` and `totalBytes`.
+`files` contains raw paths relative to `directory`, including literal spaces or percent signs. Omit it to discover files automatically.
+
+Omit `navigation` to enable aliases only when the selected files include `index.html`. If you pass a navigation object, `shell` defaults to `index.html` and the selected files must include the shell. Use `navigation: { shell: 'app.html' }` to choose another file or `navigation: false` to disable aliases.
+
+The result contains `workerPath`, `version`, `fileCount` and `totalBytes`.
 
 ## Updates and deployment
 

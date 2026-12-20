@@ -56,7 +56,7 @@ async function main() {
   }
   const navigation = values['no-navigation'] ? false
     : values.shell !== undefined || values['ignore-search']
-      ? { shell: values.shell ?? 'index.html', ignoreSearch: values['ignore-search'] }
+      ? { shell: values.shell, ignoreSearch: values['ignore-search'] }
       : undefined;
   const result = await generateWorker({
     directory: values.dir,

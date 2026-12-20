@@ -47,7 +47,7 @@ test('CLI and API agree on encoded URLs, integrity, byte counts and normalized p
 
   const result = await generateWorker({
     directory, files: files.toReversed(), activation: 'immediate',
-    navigation: { shell: 'index.html', ignoreSearch: true },
+    navigation: { ignoreSearch: true },
   });
   const source = await readFile(result.workerPath, 'utf8');
   const config = JSON.parse(JSON.stringify(readConfig(source)));
@@ -146,7 +146,7 @@ test('invalid selections, policy, and CLI arguments preserve the previous worker
   for (const file of ['sw.js', 'app.js.map', 'nested/.hidden', '.offline-shell-incomplete.tmp', 'nested/node_modules/file']) {
     await assert.rejects(generateWorker({ directory, files: [file] }), /excluded from the manifest/);
   }
-  for (const navigation of [null, true, { shell: 'no.html' }, { shell: 'app.js' }]) {
+  for (const navigation of [null, true, [], { shell: null }, { shell: 'no.html' }, { shell: 'app.js' }]) {
     await assert.rejects(generateWorker({ directory, navigation }), /navigation.shell/);
   }
   await assert.rejects(generateWorker({ directory, navigation: { shell: 'index.html', ignoreSearch: 1 } }), /ignoreSearch/);
@@ -167,6 +167,7 @@ test('invalid selections, policy, and CLI arguments preserve the previous worker
   }
   assert.deepEqual(await readFile(workerPath), original);
   await unlink(join(directory, 'index.html'));
+  await assert.rejects(generateWorker({ directory, navigation: {} }), /navigation.shell.*index.html/);
   await assert.rejects(runCli('build', '--dir', directory, '--ignore-search'), /navigation.shell.*index.html/);
   const result = await generateWorker({ directory });
   const config = readConfig(await readFile(result.workerPath, 'utf8'));

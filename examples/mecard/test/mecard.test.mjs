@@ -37,6 +37,18 @@ test('production output is reproducible and contains the selected assets', () =>
   assert.equal(JSON.parse(first['manifest.webmanifest']).start_url, undefined);
 });
 
+async function assertQrRendered(page) {
+  const qr = page.getByRole('img', { name: 'Contact QR code' });
+  assert.ok(await qr.isVisible());
+  const hasContrast = await qr.evaluate(canvas => {
+    const { width, height } = canvas;
+    const { data } = canvas.getContext('2d').getImageData(0, 0, width, height);
+    const pixels = new Uint32Array(data.buffer);
+    return pixels.some(pixel => pixel !== pixels[0]);
+  });
+  assert.ok(hasContrast, 'Expected a nonblank QR code');
+}
+
 test('WebKit serves both production mounts offline and leaves Vite unregistered', async () => {
   let disconnected = false;
   const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
@@ -84,10 +96,7 @@ test('WebKit serves both production mounts offline and leaves Vite unregistered'
         await page.goto(origin + mount + '?tel=2025550101');
         assert.equal(await page.locator('a[href="tel:2025550101"]').count(), 1);
         assert.equal(await page.locator('a[href^="mailto:"]').count(), 0);
-        const toggle = page.locator('.qr-toggle');
-        await toggle.click();
-        assert.equal(await toggle.getAttribute('aria-pressed'), 'true');
-        assert.ok(await page.locator('canvas').evaluate(canvas => canvas.width > 0));
+        await assertQrRendered(page);
       } finally { await context.close(); }
     }
     disconnected = false;
@@ -122,8 +131,7 @@ test('WebKit serves both production mounts offline and leaves Vite unregistered'
         await page.goto(origin + '/?tel=2025550100');
         await page.getByRole('status').filter({ hasText: message }).waitFor();
         assert.equal(await page.locator('a[href="tel:2025550100"]').count(), 1);
-        await page.locator('.qr-toggle').click();
-        assert.equal(await page.locator('.qr-toggle').getAttribute('aria-pressed'), 'true');
+        await assertQrRendered(page);
       } finally { await context.close(); }
     }
     vite = await createViteServer({ configFile: false, root: appDirectory, server: { host: '127.0.0.1', port: 0 } });

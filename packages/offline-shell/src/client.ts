@@ -1,4 +1,4 @@
-export function supportsOffline(): boolean {
+function supportsOffline(): boolean {
   try {
     return globalThis.isSecureContext === true && globalThis.navigator?.serviceWorker != null;
   } catch {

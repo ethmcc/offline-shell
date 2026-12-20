@@ -10,7 +10,7 @@ export const formatRevision = 1;
 export type Options = {
   directory: string;
   files?: readonly string[];
-  navigation?: false | { shell: string; ignoreSearch?: boolean };
+  navigation?: false | { shell?: string; ignoreSearch?: boolean };
   activation?: 'waiting' | 'immediate';
 };
 
@@ -97,14 +97,15 @@ export async function buildManifest(directory: string, options: Options) {
     : options.navigation;
   let navigation: false | { shell: string; ignoreSearch: boolean } = false;
   if (navigationOption !== false) {
-    if (!navigationOption || typeof navigationOption.shell !== 'string') {
+    if (!navigationOption || typeof navigationOption !== 'object' || Array.isArray(navigationOption)) {
       throw new Error('navigation.shell must name a selected HTML file');
     }
-    const shell = [...selected].find(([, file]) => file === navigationOption.shell);
+    const { shell: shellPath = 'index.html', ignoreSearch = false } = navigationOption;
+    if (typeof shellPath !== 'string') throw new Error('navigation.shell must name a selected HTML file');
+    const shell = [...selected].find(([, file]) => file === shellPath);
     if (!shell || !/\.html?$/i.test(shell[1])) {
-      throw new Error(`navigation.shell ${JSON.stringify(navigationOption.shell)} must name a selected HTML file`);
+      throw new Error(`navigation.shell ${JSON.stringify(shellPath)} must name a selected HTML file`);
     }
-    const { ignoreSearch = false } = navigationOption;
     if (typeof ignoreSearch !== 'boolean') throw new Error('navigation.ignoreSearch must be a boolean');
     navigation = { shell: shell[0], ignoreSearch };
   }

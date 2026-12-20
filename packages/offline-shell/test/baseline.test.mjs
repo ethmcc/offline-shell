@@ -4,16 +4,20 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { Script } from 'node:vm';
-import { readWorkerTemplate } from 'offline-shell';
-import { supportsOffline } from 'offline-shell/client';
+import { generateWorker } from 'offline-shell';
+import { registerOffline } from 'offline-shell/client';
 
 test('package entries load and the worker template parses as a classic script', async () => {
-  assert.equal(supportsOffline(), false);
+  assert.equal(typeof generateWorker, 'function');
+  assert.deepEqual(await registerOffline({ workerUrl: './sw.js' }), {
+    ready: false, reason: 'unsupported', updateWaiting: false,
+  });
   const client = await readFile(new URL('../dist/client.js', import.meta.url));
   const browserModule = await import('data:text/javascript;base64,' + client.toString('base64'));
-  assert.equal(typeof browserModule.supportsOffline, 'function');
+  assert.equal(typeof browserModule.registerOffline, 'function');
+  assert.equal('supportsOffline' in browserModule, false);
 
-  const template = await readWorkerTemplate();
+  const template = await readFile(new URL('../dist/worker.template.js', import.meta.url), 'utf8');
   assert.equal(template, await readFile(new URL('../src/worker.template.js', import.meta.url), 'utf8'));
   new Script(template);
 

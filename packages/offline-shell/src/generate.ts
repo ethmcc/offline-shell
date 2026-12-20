@@ -16,7 +16,7 @@ export type Result = {
   totalBytes: number;
 };
 
-export function readWorkerTemplate(): Promise<string> {
+function readWorkerTemplate(): Promise<string> {
   return readFile(new URL('./worker.template.js', import.meta.url), 'utf8');
 }
 

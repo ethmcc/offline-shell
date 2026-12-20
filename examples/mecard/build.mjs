@@ -49,6 +49,6 @@ for (const file of [...scripts, 'offline-entry.js']) rmSync(outputDirectory + fi
 await generateWorker({
   directory: outputDirectory,
   files: [...assets.keys()],
-  navigation: { shell: 'index.html', ignoreSearch: true },
+  navigation: { ignoreSearch: true },
   activation: 'immediate'
 });
